@@ -23,15 +23,20 @@ const TEAM: Member[] = [
   {
     initials: 'ИБ',
     name: 'Ирина Б.',
-    role: 'Каркас и каталог',
-    contributions: ['Роутер', 'Страница «О нас»', 'Дизайн'],
+    role: 'Каркас и корзина',
+    contributions: ['Роутер', 'Страница «О нас»', 'Корзина и промо', 'localStorage'],
     github: 'https://github.com/irinabukley-f4',
   },
   {
     initials: 'АП',
     name: 'Александра П.',
-    role: 'Фильтры и корзина',
-    contributions: ['Поиск/фильтры', 'Корзина и промо', 'localStorage'],
+    role: 'Фильтры и каталог',
+    contributions: [
+      'Поиск/фильтры',
+      'Каталог',
+      'Сборка и публикация проекта',
+      'README: описание, запуск, структура',
+    ],
     github: 'https://github.com/al-lumiere',
   },
 ];
