@@ -7,7 +7,9 @@ import {
   getDiscount,
   getTotal,
 } from '../core/cart-selectors.ts';
+import { showToast } from '../shared/toast.ts';
 import { formatPrice } from '../core/utils.ts';
+import { saveCart } from '../core/storage';
 import type { CartEntry } from '../core/cart-selectors.ts';
 
 export function renderCart(): HTMLElement {
@@ -219,14 +221,17 @@ export function bindCartEvents(container: HTMLElement, rerender: () => void): vo
     switch (button.dataset.action) {
       case 'increase':
         changeQty(id, item.qty + 1);
+        saveCart();
         rerender();
         break;
       case 'decrease':
         changeQty(id, item.qty - 1);
+        saveCart();
         rerender();
         break;
       case 'remove':
         removeFromCart(id);
+        saveCart();
         rerender();
         break;
     }
@@ -244,12 +249,13 @@ export function bindCartEvents(container: HTMLElement, rerender: () => void): vo
     const result = applyPromo(input.value);
 
     if (result === 'applied') {
-      input.value = '';
       rerender();
       return;
     }
 
-    status.textContent = result === 'invalid' ? 'Промокод не найден' : 'Этот промокод уже применён';
+    const message = result === 'invalid' ? 'Промокод не найден' : 'Этот промокод уже применён';
+    status.textContent = message;
     status.dataset.state = 'error';
+    showToast(message);
   });
 }
