@@ -54,7 +54,6 @@ function init(): void {
 
   subscribe(() => {
     updateHeader(state.route, countCartItems());
-    saveCart();
   });
 
   layout.main.replaceChildren(createEl('p', { role: 'status' }, 'Загрузка товаров…'));

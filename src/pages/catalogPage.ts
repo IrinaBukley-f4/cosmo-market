@@ -3,6 +3,7 @@ import { state, setFilter, resetFilters, addToCart } from '../core/state.ts';
 import { getVisibleProducts } from '../core/catalog.ts';
 import { debounce, formatPrice } from '../core/utils.ts';
 import { showToast } from '../shared/toast.ts';
+import { saveCart } from '../core/storage.ts';
 import type { Product } from '../core/types.ts';
 
 const images = import.meta.glob<string>('../assets/img/*', {
@@ -248,6 +249,7 @@ export function renderCatalog(): HTMLElement {
       const id = addButton.dataset.addToCart;
       if (!id) return;
       addToCart(id);
+      saveCart();
       const product = state.products.find((p) => p.id === id);
       showToast(product ? `«${product.title}» добавлен в корзину` : 'Товар добавлен в корзину');
       return;
