@@ -244,6 +244,7 @@ export function renderCatalog(): HTMLElement {
 
   page.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
+
     const addButton = event.target.closest<HTMLElement>('[data-add-to-cart]');
     if (addButton) {
       const id = addButton.dataset.addToCart;
