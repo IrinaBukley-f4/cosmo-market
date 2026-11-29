@@ -75,7 +75,7 @@
   min-height: 44px;
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1000px) {
   .filters {
     grid-template-columns:
       minmax(0, 2fr)
@@ -88,5 +88,13 @@
 
   .filters__field--search {
     grid-column: auto;
+  }
+}
+
+@media (max-width: 1000px) {
+  .filters {
+    position: static;
+    top: auto;
+    z-index: auto;
   }
 }
