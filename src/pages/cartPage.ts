@@ -1,12 +1,6 @@
 import { createEl } from '../shared/dom.ts';
 import { state, changeQty, removeFromCart, applyPromo } from '../core/state.ts';
-import {
-  getCartEntries,
-  // countCartItems,
-  getSubtotal,
-  getDiscount,
-  getTotal,
-} from '../core/cart-selectors.ts';
+import { getCartEntries, getSubtotal, getDiscount, getTotal } from '../core/cart-selectors.ts';
 import { showToast } from '../shared/toast.ts';
 import { formatPrice } from '../core/utils.ts';
 import { saveCart } from '../core/storage';
