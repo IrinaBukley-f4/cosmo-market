@@ -12,7 +12,7 @@ import { startRouter } from './app/router.ts';
 import { updateHeader } from './components/header.ts';
 import { state, subscribe } from './core/state.ts';
 import { loadProducts } from './core/utils.ts';
-import { loadCart, saveCart } from './core/storage.ts';
+import { loadCart } from './core/storage.ts';
 import { countCartItems } from './core/cart-selectors.ts';
 import { renderAbout } from './pages/aboutPage.ts';
 import { renderCatalog } from './pages/catalogPage.ts';
@@ -63,7 +63,6 @@ function init(): void {
       state.products = products;
 
       loadCart();
-      saveCart();
       updateHeader(state.route, countCartItems());
 
       startRouter(renderPage);
@@ -83,6 +82,7 @@ function init(): void {
         createEl('p', { role: 'alert' }, 'Не удалось загрузить товары.'),
         retryButton,
       );
+      startRouter(renderPage);
     });
 }
 
