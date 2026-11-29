@@ -45,7 +45,7 @@ export function renderHeader(route: Route, cartCount: number): HTMLElement {
         createEl('img', {
           class: 'header__logo-icon',
           src: logoUrl,
-          alt: 'logo',
+          alt: '',
           width: 22,
           height: 22,
           decoding: 'async',

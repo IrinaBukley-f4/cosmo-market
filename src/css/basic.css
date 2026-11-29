@@ -10,39 +10,26 @@
 }
 
 :root {
-  /* Фон */
-  --bg-base: #0b1026; /* основной фон */
-  --bg-elevated: #141b38; /* карточки, панели */
+  --bg-base: #0b1026;
+  --bg-elevated: #141b38;
   --bg-hover: #1c2547;
-
-  /* Акценты */
-  --accent: #6c63ff; /* основной (кнопки, ссылки) */
+  --accent: #6c63ff;
   --accent-hover: #8a83ff;
-  --accent-2: #00e0c6; /* градиентный партнёр, бейджи */
+  --accent-2: #00e0c6;
   --gradient: linear-gradient(135deg, #6c63ff 0%, #00e0c6 100%);
-
-  /* Текст */
   --text-primary: #f2f4ff;
   --text-secondary: #a8b0d3;
-  --text-muted: #6b7398;
-
-  /* Семантика */
+  --text-muted: #919bbd;
   --success: #3ddc97;
   --danger: #ff5c7a;
   --warning: #ffc857;
-
-  /* Границы и тени */
   --border: rgba(168, 176, 211, 0.15);
   --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
   --shadow-glow: 0 0 24px rgba(108, 99, 255, 0.45);
-
-  /* Радиусы */
   --r-sm: 8px;
   --r-md: 14px;
   --r-lg: 20px;
   --r-pill: 999px;
-
-  /* Отступы (шкала 4px) */
   --s-1: 4px;
   --s-2: 8px;
   --s-3: 12px;
@@ -50,15 +37,12 @@
   --s-5: 24px;
   --s-6: 32px;
   --s-7: 48px;
-
-  /* типографика */
   --font-body: 16px;
   --font-h1: 40px;
   --font-h2: 28px;
   --font-h3: 20px;
   --font-small: 14px;
   --font-xs: 12px;
-
   --header-h: 78px;
 }
 
@@ -111,4 +95,15 @@ img {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

@@ -1,12 +1,6 @@
 import { createEl } from '../shared/dom.ts';
 import { state, changeQty, removeFromCart, applyPromo } from '../core/state.ts';
-import {
-  getCartEntries,
-  // countCartItems,
-  getSubtotal,
-  getDiscount,
-  getTotal,
-} from '../core/cart-selectors.ts';
+import { getCartEntries, getSubtotal, getDiscount, getTotal } from '../core/cart-selectors.ts';
 import { showToast } from '../shared/toast.ts';
 import { formatPrice } from '../core/utils.ts';
 import { saveCart } from '../core/storage';
@@ -53,7 +47,7 @@ function renderRow({ product, qty, lineTotal }: CartEntry): HTMLElement {
     { class: 'cart-item', 'data-id': product.id },
     createEl('img', {
       class: 'cart-item__image',
-      src: `/${product.image}`,
+      src: `${import.meta.env.BASE_URL}${product.image}`,
       alt: product.title,
       width: 64,
       height: 64,
