@@ -25,4 +25,4 @@ SPA-магазин астрономического оборудования н�
 - Деплой: https://al-lumiere.github.io/team-store/#/about
 - Репозиторий: https://github.com/al-lumiere/team-store
 - Доска: https://github.com/users/al-lumiere/projects/2/views/1
-- Интервью (я — кандидат): <...>
+- Интервью (я — кандидат): https://youtu.be/jYB1zpQclGk
